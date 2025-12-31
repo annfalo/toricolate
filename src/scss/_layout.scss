@@ -1,0 +1,779 @@
+@use './variables' as *;
+@use './mixin' as *;
+
+//全体
+:root {
+    overflow-x: hidden;
+    font-size: clamp(0.875rem, 0.784rem + 0.45vw, 1.125rem);
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.img-wrapper {
+    @include ov_zoomimg;
+}
+
+.btn {
+    @include button-style;
+}
+
+.section_title {
+    position: relative;
+    font-size: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin: 100px 0 60px;
+    @include font-webfont_en;
+
+    &:first-child {
+        margin-top: 50px;
+    }
+
+    &:after {
+        position: absolute;
+        content: '';
+        top: 110%;
+        left: 0;
+        width: 100%;
+        height: 15%;
+        background: url(../../assets/img/common/frame.png) no-repeat center center/contain;
+    }
+
+    span {
+        @include font-JP_mintyo;
+        font-size: 14px;
+        font-weight: normal;
+    }
+}
+
+//スクロールバー
+
+body {
+    --sb-track-color: #fff;
+    --sb-thumb-color: #8D6A3D;
+    --sb-size: 14px;
+}
+
+body::-webkit-scrollbar {
+    width: var(--sb-size)
+}
+
+body::-webkit-scrollbar-track {
+    background: var(--sb-track-color);
+    border-radius: 8px;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: var(--sb-thumb-color);
+    border-radius: 8px;
+    border: 2px solid #fff;
+
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    body {
+        scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+    }
+}
+
+//桜
+.sakura {
+    position: fixed;
+    top: -10px;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: -1;
+}
+
+@keyframes fall {
+    0% {
+        transform: translate(30vw, 0) rotate(0deg);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translate(0, 50vh) rotate(360px);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-30vw, 100vh) rotate(540deg);
+        opacity: 0;
+    }
+}
+
+// ヘッダー
+.header {
+    width: 100vw;
+    background-color: $color_bg_dark;
+
+    .shopping-info {
+        text-align: center;
+        border-bottom: 1px solid $color_border;
+        padding: .5rem;
+        background-color: $color_bg;
+
+        span {
+            color: $color_accent;
+        }
+    }
+
+    &__logo {
+        width: 210px;
+        margin: 1rem auto -5px;
+    }
+
+    .navbar {
+        position: relative;
+
+        .nav-list {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10vw;
+
+            .nav-item {
+                padding-bottom: .7rem;
+                @include font-webfont_en;
+
+                a {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    flex-direction: column;
+                    font-weight: bold;
+                    font-size: 18px;
+
+                    span {
+                        font-weight: normal;
+                        font-size: 12px;
+                        @include font-JP_sans;
+                    }
+                }
+
+                .dropdown {
+                    display: none;
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    background-color: $color_bg;
+                    width: 100vw;
+                    z-index: 100;
+                    border-top: 1px solid $color_border;
+                    border-bottom: 1px solid $color_border;
+
+
+                    @include mobile {
+                        display: flex;
+                        flex-direction: column;
+                    }
+
+                    .img-wrapper {
+                        padding-top: .5rem;
+                    }
+
+                    &__link {
+                        @include font-JP_mintyo;
+                    }
+
+                    &__item {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        justify-content: left;
+                        padding: 1rem;
+
+                        @include mobile {
+                            padding-left: 2rem;
+                        }
+                    }
+
+                    &__sub-list {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        justify-content: left;
+                        padding-top: 1rem;
+                        @include font-JP_sans;
+
+                    }
+
+                    &__sub-item {
+                        padding-bottom: .5rem;
+
+                        a {
+                            font-weight: normal;
+                        }
+                    }
+                }
+            }
+        }
+
+        @media (min-width: $mobile) {
+            .nav-item:hover .dropdown {
+                display: flex;
+                justify-content: space-evenly;
+                align-items: flex-start;
+            }
+
+            .nav-list {
+                .online {
+                    padding-left: 2rem;
+                }
+            }
+        }
+    }
+
+    .cart {
+        position: fixed;
+        bottom: 10px;
+        right: 10px;
+        z-index: 9999;
+
+        &__icon {
+            position: relative;
+            background-color: $color_primary;
+            border-radius: 50%;
+            width: 80px;
+            aspect-ratio: 1/1;
+            padding: 15px;
+        }
+
+        span {
+            top: 0;
+            right: 0;
+            position: absolute;
+            padding: .5px 8px;
+            color: $color_bg;
+            border-radius: 50px;
+            background-color: $color_accent;
+            font-weight: bold;
+        }
+    }
+}
+
+/* ===============================================
+# kv
+=============================================== */
+.kv {
+    overflow: hidden;
+
+    &__swiper-container {
+        width: 100vw;
+        height: 500px;
+        position: relative;
+        margin: 0 auto;
+
+    }
+
+    &__swiper-wrapper {
+        display: flex;
+    }
+
+    &__slide {
+        height: 500px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    &__slide img {
+        width: 100vw;
+        height: 500px;
+        object-fit: cover;
+    }
+
+    &__pagination {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+    }
+
+    .swiper-pagination-bullet {
+        background-color: $color_bg;
+    }
+}
+
+//おすすめ___共通
+.pick-up,
+.recommend,
+.line-up,
+.instagram,
+.column {
+    text-align: center;
+    margin-top: 100px;
+
+    .container {
+        width: 80vw;
+        margin: 0 auto;
+
+
+        .list {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 1rem;
+
+            p {
+                margin-top: 0.5rem;
+                text-align: center;
+            }
+        }
+    }
+}
+
+
+//ラインナップ
+.line-up {
+    margin-bottom: 50px;
+
+    .item {
+        padding-right: 10px;
+
+        &:last-child {
+            padding-right: 0;
+        }
+    }
+
+
+    img {
+        @include ov_scaleup;
+    }
+}
+
+//アバウト
+.about {
+    background-color: $color_bg_dark;
+    padding: 1rem 0 50px;
+    @include font-JP_mintyo;
+    margin: 1rem;
+
+    &__container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: row;
+        margin: 100px auto;
+        width: 100%;
+
+        @include mobile {
+            flex-direction: column;
+        }
+
+        &:nth-child(odd) {
+            @include mobile {
+                flex-direction: column-reverse
+            }
+        }
+    }
+
+    .img-wrapper {
+        @include ov_zoomimg;
+        width: 70%;
+        transform: translateX(3%);
+
+        &:nth-child(even) {
+            transform: translateX(-3%);
+
+            @include mobile {
+                transform: initial;
+            }
+        }
+
+        @include mobile {
+            width: 100%;
+            transform: initial;
+        }
+    }
+
+    &__description {
+        width: 60%;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        transform: translate(-3%, 20%);
+        background-color: $color_bg;
+        padding: 2rem;
+        z-index: 100;
+        border: 1px solid $color_border;
+
+        p {
+            @include font-JP_sans;
+        }
+
+        &:nth-child(odd) {
+            transform: translate(3%, 20%);
+
+            @include mobile {
+                transform: initial;
+                transform: translate(0, -10%);
+
+            }
+        }
+
+        @include mobile {
+            width: 90%;
+            transform: translate(0, -10%);
+        }
+    }
+
+    &__title {
+        font-size: 20px;
+        background: url(../../assets/img/common/frame02.png) no-repeat center center/contain;
+        padding: 2rem 3rem;
+        font-weight: 600;
+    }
+}
+
+//shop
+.shop {
+    width: 100vw;
+    margin-top: 50px;
+
+    .container {
+        position: relative;
+        height: 450px;
+
+        .img-wrapper {
+            @include ov_zoomimg;
+
+            img {
+                width: 100vw;
+                height: 450px;
+                object-fit: cover;
+                filter: brightness(50%);
+
+            }
+        }
+
+        .shop__description {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -60%);
+            color: $color_bg;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            .btn {
+                @include button-style;
+                background-color: transparent;
+                border: 1px solid $color_bg;
+            }
+        }
+    }
+}
+
+//インスタ
+.instagram {
+
+    p {
+        span {
+            color: $color_accent;
+        }
+    }
+
+    .container {
+        margin-top: 50px;
+
+        .list {
+            margin-top: 25px;
+
+            img {
+                border: 1px solid $color_secondary;
+            }
+        }
+    }
+
+}
+
+//フッター
+.l_footer {
+    margin: 0 auto;
+    text-align: center;
+
+    &__logo {
+        margin-top: 100px;
+        width: 200px;
+
+        @include mobile {
+            margin-bottom: 30px;
+        }
+    }
+
+    .online {
+        .l_footer__navList {
+            @include mobile {
+                flex-direction: column;
+                gap: 2rem;
+                font-size: 16px;
+            }
+        }
+
+        .l_footer__navItem {
+            color: $color_border;
+
+            .l_footer__subtitle {
+                font-weight: 600;
+            }
+
+            .l_footer__sub-list {
+                color: $color_primary;
+            }
+        }
+
+    }
+
+    &__inner {
+        margin: 0 auto;
+        text-align: center;
+        width: 80vw;
+    }
+
+    &__nav {
+        display: flex;
+        justify-content: left;
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 50px;
+    }
+
+    &__navItem {
+        width: 25vw;
+        margin-right: 15px;
+    }
+
+    &__container {
+        width: 100%;
+        text-align: left;
+    }
+
+    &__navList {
+        display: flex;
+        justify-content: left;
+        align-items: flex-start;
+        border-top: 1px solid $color_border;
+        padding-top: 1rem;
+    }
+
+    &__navName {
+        display: inline-block;
+        position: relative;
+        color: $color_border;
+        @include font-JP_mintyo;
+        font-size: 18px;
+        margin-bottom: .5rem;
+    }
+
+    &__subtitle {
+        @include font-JP_mintyo;
+    }
+
+    &__wrapper {
+        display: flex;
+        justify-content: left;
+        align-items: flex-start;
+        width: 100vw;
+        margin-top: 50px;
+
+        @include mobile {
+            flex-direction: column;
+            gap: 3rem;
+            font-size: 16px;
+        }
+
+        .l_footer__container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 25vw;
+            flex-direction: column;
+            margin-right: 15px;
+
+            @include mobile {
+                width: 100%;
+            }
+
+            .l_footer__navList {
+                justify-content: space-between;
+                flex-direction: column;
+            }
+        }
+    }
+
+    &__navItem {
+        text-align: left;
+    }
+
+    &__copy {
+        display: inline-block;
+        padding: 1rem;
+        border-top: 1px solid $color_border;
+        width: 100vw;
+    }
+
+    .sns {
+        background-color: $color_primary;
+        padding: 2rem;
+        color: $color_bg;
+        @include font-JP_mintyo;
+
+        p {
+            padding-bottom: 1.5rem;
+        }
+
+        ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10vw;
+
+            li {
+                @include ov_scaleup;
+            }
+        }
+    }
+}
+
+//ショコラティエなど共通
+.chocolatier,
+.history,
+.making {
+    .kv {
+        position: relative;
+
+        &__slide {
+            filter: brightness(.5);
+        }
+
+        .kv-text {
+            position: absolute;
+            top: 50%;
+            left: 40%;
+            transform: translateY(-50%);
+            color: $color_bg;
+            width: 50%;
+            line-height: 1.8;
+
+            h2 {
+                font-size: 40px;
+                @include font-JP_mintyo;
+                margin-bottom: 1rem;
+            }
+        }
+    }
+}
+
+.chocolatier {
+    .profile {
+        margin: 100px auto;
+
+        &__container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 70px;
+            margin: 80px auto;
+            background-color: $color_bg_dark;
+            padding: 1rem;
+
+            img {
+                height: 500px;
+                filter: grayscale(100%);
+            }
+        }
+
+        &__text {
+            width: 50%;
+
+            h3 {
+                font-size: 24px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column-reverse;
+                margin-bottom: 1rem;
+                @include font-JP_mintyo;
+
+                span {
+                    font-size: 40px;
+                    color: $color_border;
+                }
+            }
+        }
+
+    }
+}
+
+//ヒストリー
+.history,
+.making {
+    .story__container {
+        margin: 80px auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 30px;
+
+        img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+
+        .story-chef {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            object-position: right;
+
+            img {
+                object-position: right;
+                filter: grayscale(100%);
+            }
+        }
+
+        h3 {
+            position: relative;
+            text-align: center;
+            font-size: 30px;
+            color: $color_border;
+            @include font-JP_mintyo;
+            margin: 1rem;
+
+            &:after {
+                position: absolute;
+                content: '';
+                top: 82%;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 100%;
+                height: 100%;
+                background: url(../../assets/img/common/frame.png) no-repeat center center/contain;
+            }
+        }
+
+        p {
+            width: 80vw;
+            max-width: 1000px;
+            position: relative;
+            background-color: $color_bg;
+            padding: 1rem;
+        }
+    }
+
+}

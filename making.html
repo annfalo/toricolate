@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <title>チョコレートができるまで | トリコレート(Toricolate)</title>
+    <meta name="description" content="トリコレート(Toricolate)の世界中で愛されるチョコレートができるまでの物語をご紹介します。">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link rel="icon" href="assets/img/common/favicon/favicon.ico" />
+    <!-- 電話番号検知無効化 -->
+    <meta name="format-detection" content="telephone=no">
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Quintessential&family=Shippori+Mincho:wght@400;600;800&family=Cormorant+Upright:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!--CSS-->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <link href="https://fonts.googleapis.com/earlyaccess/notosansjapanese.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+
+
+    <script type="application/ld+json">
+    {
+        "@context": "http://schema.org/",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "HOME",
+                "item": "https://intp.site/2515/toricolate/"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "チョコレートができるまで",
+                "item": "https://intp.site/2515/toricolate/making.html"
+            },
+        ]
+    }
+    </script>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <div class="shopping-info"><strong>今だけ! 7,000円<small>(税抜)</small>以上のご購入で<span>送料無料</span></strong></div>
+            <!-- ロゴ -->
+            <h1 class="header__logo">
+                <a href="./"><img src="assets/img/common/logo.svg" alt=""></a>
+            </h1>
+            <!-- ハンバーガーボタン -->
+            <button class="header-btn" type="button" id="header-btn" title="メニュー開閉"><span></span></button>
+            <!-- ナビ -->
+            <nav class="navbar">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#" class="nav-item__link">ONLINE SHOP <span>オンラインショップ</span></a>
+                        <ul class="dropdown">
+                            <li class="dropdown__item">
+                                <a href="#" class="dropdown__link">フレーバーから選ぶ</a>
+                                <ul class="dropdown__sub-list">
+                                    <li class="dropdown__sub-item"><a href="#">すべて</a>
+                                    </li>
+                                    <li class="dropdown__sub-item"><a href="#">ダークチョコレート</a>
+                                    </li>
+                                    <li class="dropdown__sub-item"><a href="#">ミルクチョコレート</a>
+                                    </li>
+                                    <li class="dropdown__sub-item"><a href="#">ホワイトチョコレート</a>
+                                    </li>
+                                    <li class=" dropdown__sub-item"><a href="#">フルーツチョコレート</a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown__item">
+                                <a href="#" class="dropdown__link">季節のおすすめ</a>
+                                <ul class="dropdown__sub-list">
+                                    <li class="dropdown__sub-item"><a href="#">すべて</a></li>
+                                    <li class="dropdown__sub-item"><a href="#">イースターエッグ</a></li>
+                                    <li class="dropdown__sub-item"><a href="#">ショコラ・ドゥ・サクラ</a></li>
+                                    <li class="dropdown__sub-item"><a href="#">母の日ギフト</a></li>
+                                </ul>
+                            </li>
+
+                            <li class="dropdown__item">
+                                <a href="#" class="dropdown__link">価格から選ぶ</a>
+                                <ul class="dropdown__sub-list">
+                                    <li class="dropdown__sub-item"><a href="#">〜￥1,000</a></li>
+                                    <li class="dropdown__sub-item"><a href="#">〜￥2,000</a></li>
+                                    <li class="dropdown__sub-item"><a href="#">〜￥5,000</a></li>
+                                    <li class="dropdown__sub-item"><a href="#">￥5,001〜</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-item__link">SHOP <span>店舗情報</span></a>
+                        <ul class="dropdown">
+                            <li class="dropdown__item"><a href="#" class="dropdown__link">丸の内本店
+                                    <div class="img-wrapper">
+                                        <img src="assets/img/shop/building_01.jpg" alt="丸の内本店">
+                                    </div>
+                            </li></a>
+                            <li class="dropdown__item"><a href="#" class="dropdown__link">みなとみらい店<div
+                                        class="img-wrapper">
+                                        <img src="assets/img/shop/building_02.jpg" alt="みなとみらい店">
+                                    </div></a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-item__link">OUR STORY <span>トリコレートについて</span></a>
+                        <ul class="dropdown">
+                            <li class="dropdown__item"><a href="making.html" class="dropdown__link">チョコレートができるまで<div
+                                        class="img-wrapper">
+                                        <img src="assets/img/shop/story02.webp" alt="">
+                                    </div></a></li>
+                            <li class="dropdown__item"><a href="history.html" class="dropdown__link">トリコレートの歴史<div
+                                        class="img-wrapper">
+                                        <img src="assets/img/shop/rekisi.jpg" alt="">
+                                    </div></a></li>
+                            <li class="dropdown__item"><a href="chocolatier.html" class="dropdown__link">ショコラティエのご紹介<div
+                                        class="img-wrapper">
+                                        <img src="assets/img/shop/chef01.webp" alt="ショコラティエの写真">
+                                    </div></a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+
+        <div class="cart">
+            <div class="cart__icon"><img src="assets/img/common/cart.png" alt=""></div>
+            <span>3</span>
+        </div>
+    </header>
+
+    <main class="making">
+        <section id="kv" class="kv">
+            <div class="kv__slide">
+                <img src="assets/img/shop/story01.webp" alt="カカオの木の写真">
+            </div>
+            <div class="kv-text">
+                <h2>チョコレートができるまで</h2>
+                <p>トリコレートのチョコレートは、フェアトレード認証を受けたカカオ豆と職人の技術で生まれます。選別から焙煎、練り上げまで、各工程でカカオの風味を最大限に引き出し、唯一無二の美味しさを皆様にお届けしています。
+                </p>
+            </div>
+        </section>
+
+        <section class="story">
+            <div class="story__container">
+                <h3>選び抜かれた極上のカカオ豆</h3>
+                <img src="assets/img/shop/story02.webp" alt="">
+                <p>トリコレートのチョコレートは、最高品質のカカオ豆から生まれます。豊かなガーナの大地で丁寧に育てられたカカオは、児童労働を排除し、公正な取引を約束するフェアトレード認証を受けた農園を、シェフ自ら厳選しました。環境と人に配慮したこの特別なカカオは、洗練された味わいの源です。
+                </p>
+            </div>
+            <div class="story__container">
+                <h3>カカオ豆から生まれる芳醇なチョコレート</h3>
+                <img src="assets/img/shop/story04.webp" alt="">
+                <p>厳選されたカカオ豆はお店に届くと、熟練のシェフによる選別を経たあと、丁寧に洗浄されます。そして香りと風味を最大限に引き出すため、じっくりとロースト。この工程は、まさにシェフの技術が光る瞬間です。繊細なすりつぶしを重ね、滑らかなカカオマスへと変貌。そこに、厳選したカカオバターや上質な砂糖、乳製品を加え、時間をかけて丹念に練り上げることで、極上のチョコレートが誕生します。
+                </p>
+            </div>
+            <div class="story__container">
+                <h3>ショコラという芸術</h3>
+                <img src="assets/img/shop/shop_03.jpg" alt="">
+                <p>トリコレートのショコラティエは、毎朝、気温や湿度に合わせてカカオマスの配合を微調整。その日の最適なショコラを創り出します。そのため、すべてのショコラは唯一無二の風味を持つ特別なもの。一粒ごとに職人のこだわりと創造性が宿り、ショコラは単なるスイーツではなく、芸術作品へと昇華されるのです。
+                </p>
+            </div>
+            <div class="story__container">
+                <h3>トリコレートの至福をあなたへ</h3>
+                <img src="assets/img/shop/building_01.jpg" alt="">
+                <p>遥かなる旅を経て、厳選されたカカオ豆はトリコレートのショコラへと生まれ変わります。デザイナーが細部までこだわった美しいパッケージに包まれたショコラは、お店に並ぶ瞬間まで丁寧に扱われ、最高の状態であなたのもとへ。一口頬張れば、芳醇な香りと濃厚な味わいが広がり、贅沢なひとときを演出します。トリコレートのショコラで、心満たされる至福の時間をお楽しみください。
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="l_footer">
+        <div class="l_footer__inner">
+            <a href="./"><img src="assets/img/common/logo.svg" alt="" class="l_footer__logo"></img></a>
+            <nav class=" l_footer__nav">
+                <div class="l_footer__container online">
+                    <h3 class="l_footer__navName">Online Shop</h3>
+                    <ul class="l_footer__navList">
+                        <li class="l_footer__navItem"><a href="#" class="l_footer__subtitle">フレーバーから選ぶ</a>
+                            <ul class="l_footer__sub-list">
+                                <li class="l_footer__sub-item"><a href="#">すべて</a>
+                                </li>
+                                <li class="l_footer__sub-item"><a href="#">ダークチョコレート</a>
+                                </li>
+                                <li class="l_footer__sub-item"><a href="#">ミルクチョコレート</a>
+                                </li>
+                                <li class="l_footer__sub-item"><a href="#">ホワイトチョコレート</a>
+                                </li>
+                                <li class="l_footer__sub-item"><a href="#">フルーツチョコレート</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="l_footer__navItem"><a href="#" class="l_footer__subtitle">季節のおすすめ</a>
+                            <ul class="l_footer__sub-list">
+                                <li class="l_footer__sub-item"><a href="">すべて</a></li>
+                                <li class="l_footer__sub-item"><a href="">イースターエッグ</a></li>
+                                <li class="l_footer__sub-item"><a href="">ショコラ・ドゥ・サクラ</a></li>
+                                <li class="l_footer__sub-item"><a href="">母の日ギフト</a></li>
+                            </ul>
+                        </li>
+                        <li class="l_footer__navItem"><a href="#" class="l_footer__subtitle">価格から選ぶ</a>
+                            <ul class="l_footer__sub-list">
+                                <li class="l_footer__sub-item"><a href="">すべて</a></li>
+                                <li class="l_footer__sub-item"><a href="">〜￥1,000</a></li>
+                                <li class="l_footer__sub-item"><a href="">〜￥2,000</a></li>
+                                <li class="l_footer__sub-item"><a href="">〜￥5,000</a></li>
+                                <li class="l_footer__sub-item"><a href="">￥5,001〜</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="l_footer__wrapper">
+                    <div class="l_footer__container">
+                        <h3 class="l_footer__navName">Shop</h3>
+                        <ul class="l_footer__navList">
+                            <li class="l_footer__navItem"><a href="#" class="l_footer__subtitle">丸の内本店</a>
+                            </li>
+                            <li class="l_footer__navItem"><a href="#" class="l_footer__subtitle">みなとみらい店</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="l_footer__container">
+                        <h3 class="l_footer__navName">Our Story</h3>
+                        <ul class="l_footer__navList">
+                            <li class="l_footer__navItem"><a href="#" class="l_footer__subtitle">チョコレートができるまで</a>
+                            </li>
+                            <li class="l_footer__navItem"><a href="history.html"
+                                    class="l_footer__subtitle">トリコレートの歴史</a>
+                            </li>
+                            <li class="l_footer__navItem"><a href="chocolatier.html"
+                                    class="l_footer__subtitle">ショコラティエのご紹介</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="l_footer__container">
+                        <h3 class="l_footer__navName">Global Web Site</h3>
+                        <ul class="l_footer__navList">
+                            <li class="l_footer__navItem"><a href="#" class="l_footer__subtitle">English</a>
+                            </li>
+                            <li class="l_footer__navItem"><a href="#" class="l_footer__subtitle">Spanish</a>
+                            </li>
+                            <li class="l_footer__navItem"><a href="#" class="l_footer__subtitle">中文</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <div class="sns">
+            <p>こだわりのショコラ情報をお届け</p>
+            <ul>
+                <li><a href=""><img src="assets/img/common/sns_instagram.png" alt=""></a></li>
+                <li><a href=""><img src="assets/img/common/sns_line.png" alt=""></a></li>
+                <li><a href=""><img src="assets/img/common/sns_twitter.png" alt=""></a></li>
+            </ul>
+        </div>
+        <small class="l_footer__copy">
+            &copy; 2025 toricolate. All rights reserved
+        </small>
+    </footer>
+    <!-- コンテンツ記述部分 -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
